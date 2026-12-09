@@ -28,6 +28,10 @@
       </span>
     </p>
 
+    <p v-if="meta.key === 'transform'" class="stakeout-link">
+      <RouterLink to="/stakeout" data-testid="goto-stakeout">查看可交付放样计划与坐标成果 →</RouterLink>
+    </p>
+
     <form class="filter-bar" @submit.prevent="reload">
       <label v-for="field in filterFields" :key="field" class="filter-item">
         <span>{{ field }}</span>
@@ -69,6 +73,8 @@
         </tr>
       </tbody>
     </table></div>
+
+    <component :is="moduleExtension" v-if="moduleExtension" />
 
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
@@ -129,7 +135,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 
 import {
   createEntry,
@@ -139,11 +145,16 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
-import { executeAllFlows } from '@/domain/cross-module'
 import type { CrossModuleFlow } from '@/domain/cross-module'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
+
+// 模块级扩展面板：按需加载，不进首屏包（外业交接 → 放样成果签收）。
+const MODULE_EXTENSIONS: Record<string, ReturnType<typeof defineAsyncComponent>> = {
+  handover: defineAsyncComponent(() => import('@/views/stakeout/HandoverSignoff.vue')),
+}
+const moduleExtension = MODULE_EXTENSIONS[props.moduleKey]
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')
@@ -169,10 +180,11 @@ const statusSummary = computed(() =>
   })),
 )
 
-// ----- 跨模块数据流面板 -----
+// ----- 跨模块数据流面板（展开时才加载分析代码） -----
 const allFlows = ref<CrossModuleFlow[]>([])
 
-function refreshCrossModule() {
+async function refreshCrossModule() {
+  const { executeAllFlows } = await import('@/domain/cross-module')
   allFlows.value = executeAllFlows()
 }
 

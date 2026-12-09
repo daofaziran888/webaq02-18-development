@@ -8,3 +8,12 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+declare module 'vue' {
+  interface ComponentCustomProperties {
+    /** 极简路由暴露的当前路径状态（响应式） */
+    $route: { path: string }
+  }
+}
+
+export {}

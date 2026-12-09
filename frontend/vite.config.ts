@@ -21,5 +21,7 @@ export default defineConfig({
     outDir: 'dist',
     rollupOptions: { input: { app: 'index.html', desk: 'desk.html' } },
     sourcemap: false,
+    // 面向新版 Chromium：不需要 modulepreload polyfill，省掉这段首屏脚本
+    modulePreload: { polyfill: false },
   },
 })

@@ -58,6 +58,32 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "附注": "控制点记样例1"
     },
     {
+      "id": 4,
+      "status": "已确认",
+      "pending": false,
+      "abnormal": false,
+      "点号": "K205",
+      "X坐标": "43.5",
+      "Y坐标": "36.7",
+      "登记编号": "CONT-0105",
+      "负责人": "控制点管理员",
+      "生效版本": "V2026-09A",
+      "附注": "P5参考控制点"
+    },
+    {
+      "id": 5,
+      "status": "已确认",
+      "pending": false,
+      "abnormal": false,
+      "点号": "K206",
+      "X坐标": "43.88",
+      "Y坐标": "36.94",
+      "登记编号": "CONT-0106",
+      "负责人": "控制点管理员",
+      "生效版本": "V2026-09A",
+      "附注": "P6参考控制点"
+    },
+    {
       "id": 2,
       "status": "待确认",
       "pending": true,
@@ -414,6 +440,19 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
   ],
   "transform": [
     {
+      "id": 4,
+      "status": "已确认",
+      "pending": false,
+      "abnormal": false,
+      "源坐标系": "CGCS2000",
+      "目标系": "施工坐标系",
+      "转换参数": "七参数K1(K205,K206)",
+      "登记编号": "TRAN-041",
+      "负责人": "内业员甲",
+      "生效版本": "V2026-09A",
+      "附注": "两点放样计划"
+    },
+    {
       "id": 1,
       "status": "草稿",
       "pending": true,
@@ -701,6 +740,19 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
   ],
   "handover": [
     {
+      "id": 4,
+      "status": "待确认",
+      "pending": true,
+      "abnormal": false,
+      "交出人员": "内业员甲",
+      "接手人员": "外业员乙",
+      "交接区域": "北岭测区",
+      "登记编号": "HAND-0041",
+      "负责人": "外业员乙",
+      "生效版本": "V2026-09A",
+      "附注": "TRAN-041放样成果交接"
+    },
+    {
       "id": 1,
       "status": "草稿",
       "pending": true,
@@ -738,6 +790,50 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "负责人": "外业交接样例3",
       "生效版本": "外业交接样例3",
       "附注": "外业交接样例3"
+    }
+  ],
+  "stakeout": [
+    {
+      "id": 1,
+      "status": "已确认",
+      "pending": false,
+      "abnormal": false,
+      "计划号": "TRAN-041",
+      "点号": "P5",
+      "目标X": "43.502",
+      "目标Y": "36.702",
+      "参考点登记": "CONT-0105",
+      "采用版本": "V2026-09A",
+      "作业范围": "独立点",
+      "线路": ""
+    },
+    {
+      "id": 2,
+      "status": "待确认",
+      "pending": true,
+      "abnormal": false,
+      "计划号": "TRAN-041",
+      "点号": "P6",
+      "目标X": "43.881",
+      "目标Y": "36.944",
+      "参考点登记": "CONT-0106",
+      "采用版本": "V2026-09A",
+      "作业范围": "整线",
+      "线路": "L1"
+    },
+    {
+      "id": 3,
+      "status": "草稿",
+      "pending": true,
+      "abnormal": false,
+      "计划号": "TRAN-042",
+      "点号": "P7",
+      "目标X": "44.105",
+      "目标Y": "37.208",
+      "参考点登记": "CONT-0107",
+      "采用版本": "V2026-09A",
+      "作业范围": "独立点",
+      "线路": ""
     }
   ],
 }
